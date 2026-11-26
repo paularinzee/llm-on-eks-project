@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# test.sh — Guide 002: CPU Inference with vLLM
+# test.sh — Guide stage 3: CPU Inference with vLLM
 # =============================================================================
 # Port-forwards to vllm-cpu, sends test prompts, measures latency.
 # Run after deploy.sh completes.
@@ -9,7 +9,7 @@
 set -euo pipefail
 
 NAMESPACE="llm-serving"
-SVC="vllm-cpu"
+SVC="vllm-gpu"
 MODEL="llama-3.2-1b"
 PORT=8000
 
@@ -21,7 +21,7 @@ sleep 3
 
 echo ""
 echo "╔══════════════════════════════════════════════════════════════╗"
-echo "║   Guide 002 — vLLM CPU Test  (model: $MODEL)              ║"
+echo "║   Guide stage 3 — vLLM GPU Test  (model: $MODEL)              ║"
 echo "╚══════════════════════════════════════════════════════════════╝"
 
 # List models
@@ -78,7 +78,7 @@ done
 echo ""
 echo "╔══════════════════════════════════════════════════════════════╗"
 echo "║  CPU throughput: ~8–12 tok/s on t3.xlarge                  ║"
-echo "║  GPU throughput: ~1500 tok/s on g5.xlarge  (Guide 003)     ║"
+echo "║  GPU throughput: ~1500 tok/s on g5.xlarge  (Guide stage 3)     ║"
 echo "║  That is ~100x faster for the same API call.               ║"
 echo "╚══════════════════════════════════════════════════════════════╝"
 echo ""

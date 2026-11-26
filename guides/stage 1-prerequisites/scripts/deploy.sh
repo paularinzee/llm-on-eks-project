@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# deploy.sh — Guide 001: Prerequisites & Cluster Setup
+# deploy.sh — Guide stage 1: Prerequisites & Cluster Setup
 # =============================================================================
 # What this does (5 steps):
 #   1. Validates tools and AWS access
@@ -204,12 +204,11 @@ cat << 'EOF'
 ║  Cluster is ready. No LLM workloads running yet.            ║
 ║  GPU and CPU nodes cost $0 until you deploy a workload.     ║
 ║                                                              ║
-║  Verify:  bash guides/001-prerequisites/scripts/verify.sh   ║
+║  Verify:  bash guides/stage 1-prerequisites/scripts/verify.sh   ║
 ║                                                              ║
 ║  ── Next guides ───────────────────────────────────────────  ║
-║  002 CPU inference:  bash guides/002-cpu-inference-vllm/    ║
-║                           scripts/deploy.sh                 ║
-║  003 GPU inference:  bash guides/003-gpu-inference-vllm/    ║
+║  002 CPU inference:  bash guides/stage 1-prerequisites/scripts/deploy.sh   ║
+║  003 GPU inference:  bash guides/stage 1-prerequisites/scripts/deploy.sh   ║
 ║                           scripts/deploy.sh                 ║
 ╚══════════════════════════════════════════════════════════════╝
 EOF

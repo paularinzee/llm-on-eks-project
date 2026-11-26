@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# test.sh — Guide 002: CPU Inference with vLLM
+# test.sh — Guide stage 2: CPU Inference with vLLM
 # =============================================================================
 # Port-forwards to vllm-cpu, sends test prompts, measures latency.
 # Run after deploy.sh completes.

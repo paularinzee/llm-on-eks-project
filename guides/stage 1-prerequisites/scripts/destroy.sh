@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# destroy.sh — Guide 001: Prerequisites & Cluster Setup
+# destroy.sh — Guide stage1: Prerequisites & Cluster Setup
 # =============================================================================
 # ⚠️  WARNING: Destroys ALL infrastructure — EKS cluster, VPC, IAM, SQS.
 # Run this only when you are completely done with all guides.
@@ -23,7 +23,7 @@ export AWS_PROFILE AWS_REGION
 
 echo ""
 echo "╔══════════════════════════════════════════════════════════════╗"
-echo "║   ⚠️   DESTROY — Guide 001: All Infrastructure             ║"
+echo "║   ⚠️   DESTROY — Guide stage 1: All Infrastructure             ║"
 echo "╠══════════════════════════════════════════════════════════════╣"
 printf "║  %-58s ║\n" "  Cluster:    $CLUSTER_NAME"
 printf "║  %-58s ║\n" "  CFT Stack:  $CFT_STACK"
