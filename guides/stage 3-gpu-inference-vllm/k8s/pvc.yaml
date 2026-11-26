@@ -1,0 +1,13 @@
+# Model cache — EBS gp3 PVC
+# Weights are downloaded once (~7GB), cached here, reused on pod restart
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: vllm-model-cache
+  namespace: llm-serving
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: gp3
+  resources:
+    requests:
+      storage: 30Gi

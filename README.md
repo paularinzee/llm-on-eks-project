@@ -24,11 +24,11 @@ export AWS_PROFILE=your-aws-profile
 export AWS_REGION=us-east-1
 
 # Step 1: Deploy the shared EKS cluster (once, ~25 min)
-bash guides/001-prerequisites/scripts/deploy.sh
-bash guides/001-prerequisites/scripts/verify.sh
+bash guides/stage 1-prerequisites/scripts/deploy.sh
+bash guides/stage 1-prerequisites/scripts/verify.sh
 
 # Step 2: Run Llama 3.2 1B on CPU — no GPU, no quota needed
-bash guides/002-cpu-inference-vllm/scripts/deploy.sh
+bash guides/stage 2-cpu-inference-vllm/scripts/deploy.sh
 
 # Step 3: Test it
 kubectl port-forward -n llm-serving svc/vllm-cpu 8000:8000 &
@@ -43,9 +43,9 @@ curl http://localhost:8000/v1/chat/completions \
 
 | # | Guide | What you learn | GPU | Cost/hr | Time |
 |---|-------|---------------|:---:|---------|------|
-| [001](guides/001-prerequisites/README.md) | Prerequisites & Cluster Setup | EKS 1.32, Karpenter v1.15.1, NodePools, CloudFormation | ❌ |
-| [002](guides/002-cpu-inference-vllm/README.md) | CPU Inference with vLLM | vLLM CPU backend, OpenAI API, EBS model cache, benchmarks | ❌ |
-<!-- | [003](guides/003-gpu-inference-vllm/README.md) | GPU Inference with vLLM | NVIDIA A10G, GPU scheduling, 200× throughput vs CPU | ✅ | ~$1.24 | ~15 min | -->
+| [001](guides/stage 1-prerequisites/README.md) | Prerequisites & Cluster Setup | EKS 1.32, Karpenter v1.15.1, NodePools, CloudFormation | ❌ |
+| [002](guides/stage 2-cpu-inference-vllm/README.md) | CPU Inference with vLLM | vLLM CPU backend, OpenAI API, EBS model cache, benchmarks | ❌ |
+| [003](guides/stage 3-gpu-inference-vllm/README.md) | GPU Inference with vLLM | NVIDIA A10G, GPU scheduling, 200× throughput vs CPU | ✅ | ~$1.24 | ~15 min |
 
 ---
 
@@ -90,7 +90,7 @@ You only pay for compute while an LLM is actually running.
 | Observability | Prometheus + Grafana + DCGM | — |
 | Model storage | Amazon EFS | — |
 | Load testing | genai-perf, Locust | — |
-| Infrastructure | Terraform | — |
+| Infrastructure | AWS CloudFormation | — |
 
 
 ---
@@ -107,9 +107,9 @@ llms-on-eks/
 │   ├── 001-prerequisites/
 │   │   ├── k8s/                      ← karpenter-nodepool.yaml
 │   │   └── scripts/                  ← deploy.sh / verify.sh / destroy.sh
-│   │   ├── terraform/                ← backend.tf / data.tf / eks.tf / iam.tf / karpenter.tf / main.tf / outputs.tf / security-groups.tf / variables.tf / versions.tf / vpc.tf
+│   │   ├── cloudformation/                ← eks-karpenter.yaml (VPC + EKS + IAM)
 │   ├── 002-cpu-inference-vllm/
-│   │   ├── k8s/                      ← vllm-cpu.yaml
+│   │   ├── k8s/                      ← deployment.yaml / namespace.yaml / pvc.yaml / service.yaml / storageClass.yaml
 │   │   └── scripts/                  ← deploy.sh / test.sh
 ```
 

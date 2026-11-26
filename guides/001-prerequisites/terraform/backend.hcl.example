@@ -1,3 +1,0 @@
-# Copy to backend.hcl and fill in. Bucket is created by ./bootstrap.
-bucket = "llms-on-eks-tfstate-123456789012-us-east-1"
-region = "us-east-1"
