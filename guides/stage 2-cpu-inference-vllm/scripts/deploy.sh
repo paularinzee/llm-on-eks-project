@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-# deploy.sh — Guide 002: CPU Inference with vLLM
+# deploy.sh — Guide stage2: CPU Inference with vLLM
 # =============================================================================
 # Deploys vLLM (CPU backend) on a t3.xlarge Karpenter node.
 # Model: meta-llama/Llama-3.2-3B-Instruct
@@ -8,7 +8,7 @@
 # Cost:  ~$0.40/hr while running ($0.23 cluster + $0.17 t3.xlarge)
 # Time:  ~15 min  (~8 min first run: model download; ~2 min from cache)
 #
-# Prerequisite: Guide 001 cluster running + kubectl configured
+# Prerequisite: Guide stage 1 cluster running + kubectl configured
 # =============================================================================
 
 set -euo pipefail
@@ -24,7 +24,7 @@ HF_TOKEN="${HF_TOKEN:-}"
 cat << 'EOF'
 
 ╔══════════════════════════════════════════════════════════════╗
-║   LLMs on EKS — Guide 002: CPU Inference with vLLM         ║
+║   LLMs on EKS — Guide stage2: CPU Inference with vLLM         ║
 ╠══════════════════════════════════════════════════════════════╣
 ║  Model:   meta-llama/Llama-3.2-3B-Instruct                  ║
 ║  Node:    t3.xlarge  (Karpenter cpu NodePool)               ║

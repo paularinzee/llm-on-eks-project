@@ -29,7 +29,7 @@ Keeping the model fixed isolates the variable you care about: CPU vs GPU. Same w
 | GPU required | No |
 | Prerequisite | [Stage 1](../stage 1-prerequisites/README.md) deployed and verified |
 
-> **Before you start**: your Karpenter NodePool must be able to launch GPU instances and label >nodes node-type=gpu, and the NVIDIA device plugin must be running so nodes advertise nvidia.com/>gpu. Without the plugin the pod stays Pending forever.
+> **Before you start**: your Karpenter NodePool must be able to launch GPU instances and label nodes `node-type=gpu`. Install the NVIDIA GPU Operator below so its device plugin advertises `nvidia.com/gpu`; without GPU capacity, the inference pod stays Pending.
 
 ---
 
@@ -56,7 +56,20 @@ Pod: vllm-gpu  (g5.xlarge, Karpenter gpu NodePool, 1× A10G)
 
 ---
 
-## Step 1 — Deploy
+## Setup GPU Operator on Kubernetes
+
+The stage 1 Karpenter GPU node class uses the standard Amazon Linux 2023 AMI. This script installs NVIDIA GPU Operator on the current Kubernetes context and lets the Operator manage the NVIDIA driver and container toolkit.
+
+Run from the repository root after configuring `kubectl` for your EKS cluster:
+
+```bash
+bash "guides/stage 3-gpu-inference-vllm/scripts/setup-gpu-operator.sh"
+```
+
+The script requires `kubectl` and `helm`. It installs chart version `v26.7.0` by default; set `GPU_OPERATOR_VERSION` to use another version. Operator pods can become ready before any GPU nodes exist. Karpenter provisions a GPU node when the inference workload is deployed.
+
+---
+## Step 2 — Deploy
 
 ```bash
 cd /path/to/llms-on-eks
@@ -125,7 +138,7 @@ Subsequent restarts reuse the EBS cache — model loads in ~35 seconds, compile 
 
 ---
 
-## Step 2 — Test
+## Step 3 — Test
 
 ### Option A: Built-in test script
 

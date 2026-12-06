@@ -78,7 +78,7 @@ done
 echo ""
 echo "╔══════════════════════════════════════════════════════════════╗"
 echo "║  CPU throughput: ~8–12 tok/s on t3.xlarge                  ║"
-echo "║  GPU throughput: ~1500 tok/s on g5.xlarge  (Guide 003)     ║"
+echo "║  GPU throughput: ~1500 tok/s on g5.xlarge  (Guide stage 3)     ║"
 echo "║  That is ~100x faster for the same API call.               ║"
 echo "╚══════════════════════════════════════════════════════════════╝"
 echo ""
